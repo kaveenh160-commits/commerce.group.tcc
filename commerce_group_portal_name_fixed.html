@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commerce Group — Commerce Hub School Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-main: #ffffff;
+      --bg-soft: #fafafa;
+      --ink-black: #111111;
+      --ink-muted: #555555;
+      --border-light: #e6e6e6;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --orange-soft: #fff7ed;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 10px 30px rgba(17, 17, 17, 0.06);
+      --shadow-hover: 0 16px 36px rgba(17, 17, 17, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans Sinhala", "Plus Jakarta Sans", sans-serif;
+      background-color: var(--bg-main);
+      color: var(--ink-black);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mini {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink-black);
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .brand-mini span {
+      color: var(--orange);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-black {
+      background: var(--ink-black);
+      color: #ffffff;
+      border-color: var(--ink-black);
+    }
+
+    .btn-black:hover {
+      background: #222222;
+      box-shadow: 0 8px 20px rgba(17, 17, 17, 0.16);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #ffffff;
+      border-color: var(--orange);
+    }
+
+    .btn-orange:hover {
+      background: var(--orange-dark);
+      border-color: var(--orange-dark);
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--ink-black);
+      border-color: var(--ink-black);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-soft);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+
+    .back-arrow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--ink-black);
+      border: 1.5px solid var(--ink-black);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .back-arrow-btn:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card-soft {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 16px 24px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero-en-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-black);
+      margin-bottom: 10px;
+    }
+
+    .hero-en-title span {
+      color: var(--orange);
+    }
+
+    .hero-sub {
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+      margin-bottom: 32px;
+    }
+
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .grade-big-btn {
+      min-height: 120px;
+      border-radius: var(--radius-lg);
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      font-family: inherit;
+    }
+
+    .grade-big-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .grade-btn-12 {
+      background: var(--ink-black);
+      color: #ffffff;
+      border: 2px solid var(--ink-black);
+    }
+
+    .grade-btn-13 {
+      background: var(--orange);
+      color: #ffffff;
+      border: 2px solid var(--orange);
+    }
+
+    .grade-btn-13:hover {
+      background: var(--orange-dark);
+      border-color: var(--orange-dark);
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 18px;
+      max-width: 720px;
+      margin: 24px auto 0;
+    }
+
+    .class-choice-btn {
+      background: #ffffff;
+      border: 2px solid var(--ink-black);
+      color: var(--ink-black);
+      border-radius: var(--radius-lg);
+      padding: 26px 18px;
+      font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .class-choice-btn span.sub-lbl {
+      font-family: "Noto Sans Sinhala", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .class-choice-btn:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .class-choice-btn:hover span.sub-lbl {
+      color: #fff7ed;
+    }
+
+    .subject-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .subj-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 2px solid var(--ink-black);
+      background: #ffffff;
+      color: var(--ink-black);
+      transition: all 0.15s ease;
+    }
+
+    .subj-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--orange);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .stat-box.black-accent {
+      border-left-color: var(--ink-black);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--ink-black);
+      margin-top: 2px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #d4d4d4;
+      background: #ffffff;
+      color: var(--ink-black);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #111111;
+      color: #ffffff;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-orange {
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      border: 1px solid #fed7aa;
+    }
+
+    .badge-black {
+      background: #f3f4f6;
+      color: var(--ink-black);
+    }
+
+    .poll-option-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #ffffff;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 99;
+      background: var(--ink-black);
+      color: #ffffff;
+      border-left: 4px solid var(--orange);
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .muted {
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .alert-err {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 10px 12px;
+      }
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="topBackBtn" class="back-arrow-btn" onclick="goBack()" title="ආපසු යන්න">
+        ← ආපසු
+      </button>
+      <button class="brand-mini" onclick="navigateTo('home')">
+        Commerce <span>Group</span>
+      </button>
+    </div>
+    <div>
+      <button class="btn btn-black btn-sm" onclick="openTeacherPasscodeScreen()">
+        පිවිසුම
+      </button>
+    </div>
+  </header>
+
+  <main id="app" class="container"></main>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "commers_group_portal_v3";
+    const SUBJECTS = ["Account", "BS", "Economics", "IT"];
+    const CLASSES_BY_GRADE = {
+      "12": ["12-C1", "12-C2", "12-C3"],
+      "13": ["13-C1", "13-C2", "13-C3"]
+    };
+    const EXAM_SLOTS = Array.from({ length: 24 }, (_, i) => `විභාගය ${i + 1}`);
+    const CHART_EXAM_SLOTS = Array.from({ length: 6 }, (_, i) => `වාර විභාගය ${i + 1}`);
+    const TEACHER_CODE_KEY = "commers_group_teacher_code";
+    const DEFAULT_TEACHER_CODE = "2643";
+
+    function getTeacherCode() {
+      return localStorage.getItem(TEACHER_CODE_KEY) || DEFAULT_TEACHER_CODE;
+    }
+
+    function calcGrade(total) {
+      const n = Number(total) || 0;
+      if (n >= 75) return "A";
+      if (n >= 65) return "B";
+      if (n >= 50) return "C";
+      if (n >= 35) return "S";
+      return "W";
+    }
+
+    function createDefaultData() {
+      const students = [
+        { regNo: "CH-1201", name: "කවිඳු පෙරේරා", grade: "12", className: "12-C1", attendancePct: 94 },
+        { regNo: "CH-1202", name: "සඳුනි රත්නායක", grade: "12", className: "12-C1", attendancePct: 91 },
+        { regNo: "CH-1203", name: "දිනුක ජයසිංහ", grade: "12", className: "12-C2", attendancePct: 88 },
+        { regNo: "CH-1204", name: "නෙත්මි වික්‍රමසිංහ", grade: "12", className: "12-C3", attendancePct: 96 },
+        { regNo: "CH-1301", name: "තරිඳු සිල්වා", grade: "13", className: "13-C1", attendancePct: 92 },
+        { regNo: "CH-1302", name: "ඉෂාරා ගුණවර්ධන", grade: "13", className: "13-C2", attendancePct: 95 }
+      ];
+
+      const marks = [];
+      const chartProgress = [];
+
+      students.forEach((st, sIdx) => {
+        SUBJECTS.forEach((subj, subIdx) => {
+          const baseMcq = 28 + ((sIdx * 3 + subIdx * 4) % 16);
+          const baseEssay = 32 + ((sIdx * 4 + subIdx * 3) % 20);
+          marks.push({
+            regNo: st.regNo,
+            subject: subj,
+            examIndex: 0,
+            mcq: baseMcq,
+            essay: baseEssay,
+            date: "2026-11-15"
+          });
+
+          const pts = Array.from({ length: 6 }, (_, k) =>
+            Math.min(100, Math.max(25, baseMcq + baseEssay - 8 + k * 4 + ((subIdx + sIdx) % 7)))
+          );
+          chartProgress.push({
+            regNo: st.regNo,
+            subject: subj,
+            points: pts
+          });
+        });
+      });
+
+      return {
+        students,
+        marks,
+        chartProgress,
+        polls: [
+          {
+            id: "poll-1",
+            subject: "Account",
+            className: "12-C1",
+            question: "ගිණුම්කරණ පුනරීක්ෂණ සැසිය සඳහා වඩාත් සුදුසු දිනය කුමක්ද?",
+            options: ["සෙනසුරාදා පෙ.ව. 8.30", "සෙනසුරාදා ප.ව. 2.00", "ඉරිදා පෙ.ව. 8.30", "ඉරිදා ප.ව. 2.00", "සතියේ දිනක ප.ව. 4.30"],
+            votes: [4, 2, 1, 0, 1],
+            votedRegs: []
+          }
+        ],
+        resources: [
+          {
+            id: "res-1",
+            subject: "Account",
+            className: "12-C1",
+            title: "ගිණුම්කරණ මූලධර්ම - කෙටි සටහන",
+            type: "Lesson Note",
+            linkOrNote: "PDF / සටහන සූදානම්",
+            date: "2026-12-01"
+          }
+        ],
+        announcements: [
+          {
+            id: "ann-1",
+            subject: "Account",
+            className: "12-C1",
+            text: "මීළඟ වාර පරීක්ෂණය සඳහා සියලුම සිසුන් සූදානම් වන්න.",
+            date: "2026-12-05"
+          }
+        ],
+        zoomLinks: [
+          {
+            id: "zoom-1",
+            subject: "Account",
+            className: "12-C1",
+            topic: "මුල්‍ය ප්‍රකාශන සැකසීම - සජීවී පන්තිය",
+            url: "https://zoom.us/j/1234567890",
+            date: "2026-12-10"
+          }
+        ]
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const fresh = createDefaultData();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+          return fresh;
+        }
+        return JSON.parse(raw);
+      } catch {
+        return createDefaultData();
+      }
+    }
+
+    function saveDB(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    let db = loadDB();
+
+    const state = {
+      screen: "home",
+      history: [],
+      selectedGrade: null,
+      selectedClass: null,
+      currentStudentReg: null,
+      pendingStudentReg: null,
+      studentSubject: "Account",
+      teacherUnlocked: false,
+      showTeacherPasswordChange: false,
+      teacherSubject: "Account",
+      teacherTab: "register",
+      bulkExamIndex: 0,
+      chartTargetReg: null,
+      pollOptionsDraft: ["", ""]
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function navigateTo(nextScreen, pushHistory = true) {
+      if (pushHistory && state.screen !== nextScreen) {
+        state.history.push(state.screen);
+      }
+      state.screen = nextScreen;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goBack() {
+      if (state.screen === "teacher_portal") {
+        state.teacherUnlocked = false;
+      }
+      if (state.history.length > 0) {
+        const prev = state.history.pop();
+        state.screen = prev;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        state.screen = "home";
+        render();
+      }
+    }
+
+    function openTeacherPasscodeScreen() {
+      if (state.screen !== "teacher_passcode") {
+        state.history.push(state.screen);
+      }
+      state.screen = "teacher_passcode";
+      render();
+    }
+
+    function getMarkEntry(regNo, subject, examIndex) {
+      return db.marks.find(
+        (m) => m.regNo === regNo && m.subject === subject && Number(m.examIndex) === Number(examIndex)
+      );
+    }
+
+    function upsertMark(regNo, subject, examIndex, mcq, essay, dateStr = "2026-12-10") {
+      const cleanMcq = Math.max(0, Math.min(100, Number(mcq) || 0));
+      const cleanEssay = Math.max(0, Math.min(100, Number(essay) || 0));
+      const idx = db.marks.findIndex(
+        (m) => m.regNo === regNo && m.subject === subject && Number(m.examIndex) === Number(examIndex)
+      );
+      const item = {
+        regNo,
+        subject,
+        examIndex: Number(examIndex),
+        mcq: cleanMcq,
+        essay: cleanEssay,
+        date: dateStr
+      };
+      if (idx >= 0) db.marks[idx] = item;
+      else db.marks.push(item);
+      saveDB(db);
+    }
+
+    function getStudentSubjectTotal(regNo, subject) {
+      const entries = db.marks.filter((m) => m.regNo === regNo && m.subject === subject);
+      if (!entries.length) return { mcq: 0, essay: 0, total: 0, grade: "W" };
+      const latest = entries[entries.length - 1];
+      const total = Number(latest.mcq) + Number(latest.essay);
+      return {
+        mcq: Number(latest.mcq),
+        essay: Number(latest.essay),
+        total,
+        grade: calcGrade(total)
+      };
+    }
+
+    function computeRanks(regNo, subject) {
+      const student = db.students.find((s) => s.regNo === regNo);
+      if (!student) return { classRank: "-", sectionRank: "-" };
+
+      const classPeers = db.students.filter((s) => s.className === student.className);
+      const classRanked = [...classPeers]
+        .map((s) => ({ regNo: s.regNo, score: getStudentSubjectTotal(s.regNo, subject).total }))
+        .sort((a, b) => b.score - a.score);
+
+      let cRank = 1;
+      for (let i = 0; i < classRanked.length; i++) {
+        if (i > 0 && classRanked[i].score < classRanked[i - 1].score) cRank = i + 1;
+        if (classRanked[i].regNo === regNo) break;
+      }
+
+      const sectionPeers = db.students.filter((s) => s.grade === student.grade);
+      const sectionRanked = [...sectionPeers]
+        .map((s) => ({ regNo: s.regNo, score: getStudentSubjectTotal(s.regNo, subject).total }))
+        .sort((a, b) => b.score - a.score);
+
+      let sRank = 1;
+      for (let i = 0; i < sectionRanked.length; i++) {
+        if (i > 0 && sectionRanked[i].score < sectionRanked[i - 1].score) sRank = i + 1;
+        if (sectionRanked[i].regNo === regNo) break;
+      }
+
+      return {
+        classRank: `${cRank} / ${classPeers.length}`,
+        sectionRank: `${sRank} / ${sectionPeers.length}`
+      };
+    }
+
+    function getChartPoints(regNo, subject) {
+      const found = db.chartProgress.find((c) => c.regNo === regNo && c.subject === subject);
+      if (found && Array.isArray(found.points) && found.points.length === 6) {
+        return found.points.map((v) => Number(v) || 0);
+      }
+      return [0, 0, 0, 0, 0, 0];
+    }
+
+    function saveChartPoints(regNo, subject, pts) {
+      const cleanPts = pts.map((v) => Math.max(0, Math.min(100, Number(v) || 0)));
+      const idx = db.chartProgress.findIndex((c) => c.regNo === regNo && c.subject === subject);
+      if (idx >= 0) db.chartProgress[idx].points = cleanPts;
+      else db.chartProgress.push({ regNo, subject, points: cleanPts });
+      saveDB(db);
+    }
+
+    let progressChartInstance = null;
+    function renderProgressChart(canvasId, points, labelText) {
+      const ctx = document.getElementById(canvasId);
+      if (!ctx) return;
+      if (progressChartInstance) {
+        progressChartInstance.destroy();
+      }
+      progressChartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: CHART_EXAM_SLOTS,
+          datasets: [
+            {
+              label: labelText,
+              data: points,
+              borderColor: "#f97316",
+              backgroundColor: "rgba(249, 115, 22, 0.14)",
+              borderWidth: 3,
+              pointBackgroundColor: "#111111",
+              pointBorderColor: "#ffffff",
+              pointRadius: 5,
+              tension: 0.3,
+              fill: true
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          scales: {
+            y: {
+              min: 0,
+              max: 100
+            }
+          }
+        }
+      });
+    }
+
+    function downloadStudentPdf(student, subject) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      const summary = getStudentSubjectTotal(student.regNo, subject);
+      const ranks = computeRanks(student.regNo, subject);
+      const pts = getChartPoints(student.regNo, subject);
+
+      doc.setFontSize(18);
+      doc.text("Commerce Group - Student Progress Report", 14, 20);
+      doc.setFontSize(11);
+      doc.text(`Student Name : ${student.name}`, 14, 34);
+      doc.text(`Register No  : ${student.regNo}`, 14, 42);
+      doc.text(`Grade / Class: Grade ${student.grade} - ${student.className}`, 14, 50);
+      doc.text(`Subject      : ${subject}`, 14, 58);
+      doc.text(`MCQ Marks    : ${summary.mcq}`, 14, 70);
+      doc.text(`Essay Marks  : ${summary.essay}`, 14, 78);
+      doc.text(`Total Marks  : ${summary.total}`, 14, 86);
+      doc.text(`Grade        : ${summary.grade}`, 14, 94);
+      doc.text(`Class Rank   : ${ranks.classRank}`, 14, 102);
+      doc.text(`Section Rank : ${ranks.sectionRank}`, 14, 110);
+      doc.text(`Attendance   : ${student.attendancePct}%`, 14, 118);
+      doc.text(`6-Exam Chart : ${pts.join(" | ")}`, 14, 130);
+
+      doc.save(`${student.regNo}_${subject}_Report.pdf`);
+      showToast("PDF වාර්තාව බාගත විය.");
+    }
+
+    function renderHome(root) {
+      root.innerHTML = `
+        <section class="hero">
+          <h1 class="hero-en-title">Commerce <span>Group</span></h1>
+          <p class="hero-sub">වාණිජ අංශ ශිෂ්‍ය සහ ගුරු තොරතුරු පද්ධතිය — ඔබගේ ශ්‍රේණිය තෝරන්න</p>
+          <div class="grade-grid">
+            <button class="grade-big-btn grade-btn-12" onclick="selectGrade('12')">
+              <span>12 ශ්‍රේණිය</span>
+              <span style="font-size:0.88rem;font-weight:600;opacity:0.85;">12-C1 · 12-C2 · 12-C3</span>
+            </button>
+            <button class="grade-big-btn grade-btn-13" onclick="selectGrade('13')">
+              <span>13 ශ්‍රේණිය</span>
+              <span style="font-size:0.88rem;font-weight:600;opacity:0.92;">13-C1 · 13-C2 · 13-C3</span>
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function selectGrade(grade) {
+      state.selectedGrade = grade;
+      navigateTo("class_select");
+    }
+
+    function renderClassSelect(root) {
+      const classes = CLASSES_BY_GRADE[state.selectedGrade] || [];
+      root.innerHTML = `
+        <section class="card" style="max-width:780px;margin:0 auto;text-align:center;">
+          <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:6px;">
+            ${state.selectedGrade} ශ්‍රේණිය — පන්තිය තෝරන්න
+          </h2>
+          <p class="muted">ඔබගේ පන්ති බොත්තම මත ක්ලික් කර ලියාපදිංචි අංකය ඇතුළත් කරන්න</p>
+          <div class="class-grid">
+            ${classes
+              .map(
+                (cls) => `
+              <button class="class-choice-btn" onclick="selectClass('${cls}')">
+                <span>${cls}</span>
+                <span class="sub-lbl">${state.selectedGrade} ශ්‍රේණිය</span>
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function selectClass(cls) {
+      state.selectedClass = cls;
+      navigateTo("student_lookup");
+    }
+
+    function renderStudentLookup(root) {
+      root.innerHTML = `
+        <section class="card" style="max-width:500px;margin:16px auto;">
+          <h2 style="font-size:1.45rem;font-weight:800;margin-bottom:6px;">
+            ශිෂ්‍ය පිවිසුම (${state.selectedClass})
+          </h2>
+          <p class="muted" style="margin-bottom:16px;">
+            ඔබගේ ලියාපදිංචි අංකය (Register Number) ඇතුළත් කරන්න
+          </p>
+          <div id="studentLookupErr"></div>
+          <form onsubmit="handleStudentLookup(event)">
+            <div class="field">
+              <label for="regNoInput">ලියාපදිංචි අංකය</label>
+              <input id="regNoInput" type="text" placeholder="ලියාපදිංචි අංකය ඇතුළත් කරන්න" required autocomplete="off" />
+            </div>
+            <button type="submit" class="btn btn-orange" style="width:100%;">
+              තොරතුරු පරීක්ෂා කරන්න
+            </button>
+          </form>
+        </section>
+      `;
+    }
+
+    function handleStudentLookup(e) {
+      e.preventDefault();
+      const raw = (document.getElementById("regNoInput").value || "").trim().toUpperCase();
+      const found = db.students.find(
+        (s) => s.regNo.toUpperCase() === raw && s.className === state.selectedClass
+      );
+      if (!found) {
+        document.getElementById("studentLookupErr").innerHTML = `
+          <div class="alert-err">මෙම පන්තිය සඳහා එම ලියාපදිංචි අංකය හමු නොවීය.</div>
+        `;
+        return;
+      }
+      state.pendingStudentReg = found.regNo;
+      navigateTo("student_login");
+    }
+
+    function renderStudentLogin(root) {
+      const student = db.students.find((s) => s.regNo === state.pendingStudentReg);
+      if (!student) { navigateTo("student_lookup"); return; }
+      const hasPassword = Boolean(student.password);
+      root.innerHTML = `
+        <section class="card" style="max-width:500px;margin:16px auto;">
+          <span class="badge badge-orange">${student.className}</span>
+          <h2 style="font-size:1.45rem;font-weight:800;margin:10px 0 6px;">${hasPassword ? "ඔබගේ ගිණුමට පිවිසෙන්න" : "ඔබගේ මුරපදය සකසන්න"}</h2>
+          <p class="muted" style="margin-bottom:16px;">${student.name} · ${student.regNo}</p>
+          <div id="studentLoginErr"></div>
+          <form onsubmit="handleStudentLogin(event)">
+            <div class="field">
+              <label for="studentPassword">${hasPassword ? "මුරපදය" : "නව මුරපදය"}</label>
+              <input id="studentPassword" type="password" minlength="4" required autocomplete="${hasPassword ? "current-password" : "new-password"}" placeholder="අවම අකුරු/ඉලක්කම් 4ක්" />
+            </div>
+            ${hasPassword ? "" : `<div class="field"><label for="studentPasswordConfirm">මුරපදය නැවත ඇතුළත් කරන්න</label><input id="studentPasswordConfirm" type="password" minlength="4" required autocomplete="new-password" placeholder="මුරපදය තහවුරු කරන්න" /></div>`}
+            <button type="submit" class="btn btn-orange" style="width:100%;">${hasPassword ? "පිවිසෙන්න" : "මුරපදය සකසා ඉදිරියට යන්න"}</button>
+          </form>
+          <p class="muted" style="font-size:.82rem;margin-top:14px;">${hasPassword ? "ඔබ ඇතුළත් කරන මුරපදය නිවැරදි නම් පමණක් ගිණුම විවෘත වේ." : "මෙය ඔබගේ පළමු පිවිසුමයි. ඔබට මතක තබාගත හැකි පුද්ගලික මුරපදයක් සකසන්න."}</p>
+        </section>`;
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const student = db.students.find((s) => s.regNo === state.pendingStudentReg);
+      if (!student) { navigateTo("student_lookup"); return; }
+      const password = document.getElementById("studentPassword").value;
+      const err = document.getElementById("studentLoginErr");
+      if (student.password) {
+        if (student.password !== password) {
+          err.innerHTML = `<div class="alert-err">මුරපදය වැරදියි. නැවත උත්සාහ කරන්න.</div>`;
+          return;
+        }
+      } else {
+        const confirm = document.getElementById("studentPasswordConfirm").value;
+        if (password.length < 4) {
+          err.innerHTML = `<div class="alert-err">මුරපදය අවම වශයෙන් අක්ෂර/ඉලක්කම් 4ක් විය යුතුයි.</div>`;
+          return;
+        }
+        if (password !== confirm) {
+          err.innerHTML = `<div class="alert-err">මුරපද දෙක එකිනෙකට ගැළපෙන්නේ නැහැ.</div>`;
+          return;
+        }
+        student.password = password;
+        saveDB(db);
+      }
+      state.currentStudentReg = student.regNo;
+      state.pendingStudentReg = null;
+      state.studentSubject = "Account";
+      navigateTo("student_dashboard");
+    }
+
+    function renderStudentDashboard(root) {
+      const student = db.students.find((s) => s.regNo === state.currentStudentReg);
+      if (!student) {
+        navigateTo("home");
+        return;
+      }
+      const subj = state.studentSubject;
+      const summary = getStudentSubjectTotal(student.regNo, subj);
+      const ranks = computeRanks(student.regNo, subj);
+      const chartPts = getChartPoints(student.regNo, subj);
+      const notes = db.resources.filter((r) => r.subject === subj && r.className === student.className);
+      const polls = db.polls.filter((p) => p.subject === subj && p.className === student.className);
+      const anns = db.announcements.filter((a) => a.subject === subj && a.className === student.className);
+      const zooms = db.zoomLinks.filter((z) => z.subject === subj && z.className === student.className);
+
+      root.innerHTML = `
+        <div class="card" style="margin-bottom:20px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+            <div>
+              <span class="badge badge-orange">${student.grade} ශ්‍රේණිය · ${student.className}</span>
+              <h2 style="font-size:1.5rem;font-weight:800;margin-top:6px;">${student.name}</h2>
+              <p class="muted">ලියාපදිංචි අංකය: <strong>${student.regNo}</strong></p>
+            </div>
+            <button class="btn btn-black" onclick="downloadStudentPdf(db.students.find(x=>x.regNo==='${student.regNo}'), '${subj}')">
+              PDF වාර්තාව බාගත කරන්න
+            </button>
+          </div>
+
+          <div class="subject-tabs">
+            ${SUBJECTS.map(
+              (s) => `
+              <button class="subj-btn ${s === subj ? "active" : ""}" onclick="setStudentSubject('${s}')">
+                ${s}
+              </button>
+            `
+            ).join("")}
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">MCQ ලකුණු (${subj})</div>
+            <div class="stat-val">${summary.mcq}</div>
+          </div>
+          <div class="stat-box black-accent">
+            <div class="stat-label">Essay ලකුණු (${subj})</div>
+            <div class="stat-val">${summary.essay}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">මුළු ලකුණු (${subj})</div>
+            <div class="stat-val">${summary.total}</div>
+          </div>
+          <div class="stat-box black-accent">
+            <div class="stat-label">ශ්‍රේණිය (Grade)</div>
+            <div class="stat-val">${summary.grade}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Class Rank (${subj})</div>
+            <div class="stat-val">${ranks.classRank}</div>
+          </div>
+          <div class="stat-box black-accent">
+            <div class="stat-label">Section Rank (${subj})</div>
+            <div class="stat-val">${ranks.sectionRank}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">පැමිණීම (Attendance)</div>
+            <div class="stat-val">${student.attendancePct}%</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <h3 class="section-title">${subj} — විභාග 24ක ලකුණු</h3>
+          <p class="muted" style="margin-bottom:12px;">එක් එක් විභාගයේ MCQ, Essay, මුළු ලකුණු සහ ශ්‍රේණිය වෙන වෙනම පෙන්වයි.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>විභාගය</th><th>MCQ ලකුණු</th><th>Essay ලකුණු</th><th>මුළු ලකුණු</th><th>ශ්‍රේණිය</th></tr></thead>
+              <tbody>
+                ${EXAM_SLOTS.map((examLabel, examIndex) => {
+                  const entry = getMarkEntry(student.regNo, subj, examIndex);
+                  if (!entry) return `<tr><td>${examLabel}</td><td colspan="4" class="muted">තවම ලකුණු ඇතුළත් කර නැත</td></tr>`;
+                  const mcq = Number(entry.mcq) || 0;
+                  const essay = Number(entry.essay) || 0;
+                  const total = mcq + essay;
+                  return `<tr><td><strong>${examLabel}</strong></td><td>${mcq}</td><td>${essay}</td><td><strong>${total}</strong></td><td><span class="badge badge-orange">${calcGrade(total)}</span></td></tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-bottom:20px;">
+          <div class="card">
+            <h3 class="section-title">ප්‍රගති ප්‍රස්ථාරය — ${subj} (වාර විභාග 6)</h3>
+            <canvas id="studentProgressCanvas" height="170"></canvas>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">මත විමසුම් (Polls) — ${subj}</h3>
+            ${
+              polls.length === 0
+                ? `<p class="muted">මෙම විෂය සඳහා දැනට මත විමසුම් නොමැත.</p>`
+                : polls
+                    .map((p) => {
+                      const alreadyVoted = (p.votedRegs || []).includes(student.regNo);
+                      const totalVotes = (p.votes || []).reduce((a, b) => a + b, 0);
+                      return `
+                        <div class="card-soft" style="margin-bottom:12px;">
+                          <p style="font-weight:700;margin-bottom:10px;">${p.question}</p>
+                          ${p.options
+                            .map((opt, idx) => {
+                              const count = p.votes[idx] || 0;
+                              const pct = totalVotes ? Math.round((count / totalVotes) * 100) : 0;
+                              return `
+                                <div class="poll-option-item">
+                                  <span>${opt} <strong class="muted">(${count} · ${pct}%)</strong></span>
+                                  ${
+                                    alreadyVoted
+                                      ? `<span class="badge badge-black">ඡන්දය දී ඇත</span>`
+                                      : `<button class="btn btn-orange btn-sm" onclick="votePoll('${p.id}', ${idx})">ඡන්දය දෙන්න</button>`
+                                  }
+                                </div>
+                              `;
+                            })
+                            .join("")}
+                        </div>
+                      `;
+                    })
+                    .join("")
+            }
+          </div>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+          <div class="card">
+            <h3 class="section-title">පාඩම් සටහන් සහ ප්‍රශ්න පත්‍ර — ${subj}</h3>
+            ${
+              notes.length === 0
+                ? `<p class="muted">සටහන් ඇතුළත් කර නැත.</p>`
+                : notes
+                    .map(
+                      (n) => `
+                  <div class="card-soft" style="margin-bottom:10px;">
+                    <span class="badge badge-orange">${n.type}</span>
+                    <p style="font-weight:700;margin-top:4px;">${n.title}</p>
+                    ${n.linkOrNote ? `<p class="muted">${n.linkOrNote}</p>` : ""}
+                    <p class="muted">${n.date}</p>
+                    ${n.imageData ? `<img src="${n.imageData}" alt="${n.title}" style="display:block;max-width:100%;max-height:360px;object-fit:contain;border-radius:10px;margin-top:10px;border:1px solid var(--border-light);" />` : ""}
+                    ${n.fileData && n.fileType === "application/pdf" ? `<button type="button" onclick="openResourcePdf(${JSON.stringify(n.id)})" class="btn btn-black btn-sm" style="margin-top:10px;">PDF බලන්න / බාගත කරන්න</button>` : ""}
+                  </div>
+                `
+                    )
+                    .join("")
+            }
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">නිවේදන සහ Zoom පන්ති — ${subj}</h3>
+            ${anns
+              .map(
+                (a) => `
+              <div class="card-soft" style="margin-bottom:10px;">
+                <p style="font-weight:600;">${a.text}</p>
+                <span class="muted">${a.date}</span>
+              </div>
+            `
+              )
+              .join("")}
+            ${zooms
+              .map(
+                (z) => `
+              <div class="card-soft" style="margin-bottom:10px;border-left:4px solid var(--orange);">
+                <p style="font-weight:700;">${z.topic}</p>
+                <a href="${z.url}" target="_blank" rel="noopener" class="btn btn-black btn-sm" style="margin-top:8px;">
+                  Zoom පන්තියට සම්බන්ධ වන්න
+                </a>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+
+      renderProgressChart("studentProgressCanvas", chartPts, `${subj} ලකුණු ප්‍රගතිය`);
+    }
+
+    function setStudentSubject(subj) {
+      state.studentSubject = subj;
+      render();
+    }
+
+    function votePoll(pollId, optIdx) {
+      const poll = db.polls.find((p) => p.id === pollId);
+      if (!poll) return;
+      poll.votedRegs = poll.votedRegs || [];
+      if (poll.votedRegs.includes(state.currentStudentReg)) {
+        showToast("ඔබ දැනටමත් මෙම මත විමසුමට ඡන්දය දී ඇත.");
+        return;
+      }
+      poll.votes[optIdx] = (poll.votes[optIdx] || 0) + 1;
+      poll.votedRegs.push(state.currentStudentReg);
+      saveDB(db);
+      showToast("ඔබගේ ඡන්දය සටහන් විය.");
+      render();
+    }
+
+    function renderTeacherPasscode(root) {
+      root.innerHTML = `
+        <section class="card" style="max-width:440px;margin:24px auto;">
+          <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:6px;">ගුරු පිවිසුම් මුරපදය</h2>
+          <p class="muted" style="margin-bottom:16px;">ගුරු පුවරුවට ඇතුළු වීමට මුරපදය ඇතුළත් කරන්න</p>
+          <div id="teacherCodeErr"></div>
+          <form onsubmit="verifyTeacherCode(event)">
+            <div class="field">
+              <label for="teacherPassInput">මුරපදය</label>
+              <input id="teacherPassInput" type="password" placeholder="මුරපදය ඇතුළත් කරන්න" required autocomplete="current-password" />
+            </div>
+            <button type="submit" class="btn btn-black" style="width:100%;">ඇතුළු වන්න</button>
+          </form>
+        </section>
+      `;
+    }
+
+    function toggleTeacherPasswordChange() {
+      state.showTeacherPasswordChange = !state.showTeacherPasswordChange;
+      render();
+    }
+
+    function changeTeacherPassword(e) {
+      e.preventDefault();
+      const oldPassword = document.getElementById("oldTeacherPassword").value;
+      const newPassword = document.getElementById("newTeacherPassword").value;
+      const confirmPassword = document.getElementById("confirmTeacherPassword").value;
+      const err = document.getElementById("teacherChangeErr");
+      if (oldPassword !== getTeacherCode()) {
+        err.innerHTML = `<div class="alert-err">දැනට භාවිත කරන මුරපදය වැරදියි.</div>`;
+        return;
+      }
+      if (newPassword.length < 4) {
+        err.innerHTML = `<div class="alert-err">නව මුරපදය අවම වශයෙන් අක්ෂර/ඉලක්කම් 4ක් විය යුතුයි.</div>`;
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        err.innerHTML = `<div class="alert-err">නව මුරපද දෙක ගැළපෙන්නේ නැහැ.</div>`;
+        return;
+      }
+      localStorage.setItem(TEACHER_CODE_KEY, newPassword);
+      state.showTeacherPasswordChange = false;
+      render();
+      showToast("ගුරු පිවිසුම් මුරපදය වෙනස් කරන ලදී.");
+    }
+
+    function verifyTeacherCode(e) {
+      e.preventDefault();
+      const val = (document.getElementById("teacherPassInput").value || "").trim();
+      if (val !== getTeacherCode()) {
+        document.getElementById("teacherCodeErr").innerHTML = `
+          <div class="alert-err">මුරපදය වැරදියි. නැවත උත්සාහ කරන්න.</div>
+        `;
+        return;
+      }
+      state.teacherUnlocked = true;
+      state.teacherSubject = "Account";
+      state.teacherTab = "register";
+      if (!state.chartTargetReg && db.students.length > 0) {
+        state.chartTargetReg = db.students[0].regNo;
+      }
+      navigateTo("teacher_portal");
+    }
+
+    function renderTeacherPortal(root) {
+      if (!state.teacherUnlocked) {
+        renderTeacherPasscode(root);
+        return;
+      }
+
+      const activeSubj = state.teacherSubject;
+      const activeTab = state.teacherTab;
+
+      root.innerHTML = `
+        <div class="card" style="margin-bottom:20px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+              <span class="badge badge-orange">ගුරු පුවරුව</span>
+              <h2 style="font-size:1.5rem;font-weight:800;margin-top:4px;">
+                විෂය: ${activeSubj}
+              </h2>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn ${activeTab === "register" ? "btn-black" : "btn-outline"} btn-sm" onclick="setTeacherTab('register')">
+                ශිෂ්‍ය ලියාපදිංචිය
+              </button>
+              <button class="btn ${activeTab === "marks" ? "btn-black" : "btn-outline"} btn-sm" onclick="setTeacherTab('marks')">
+                ලකුණු ඇතුළත් කිරීම (24)
+              </button>
+              <button class="btn ${activeTab === "chart" ? "btn-black" : "btn-outline"} btn-sm" onclick="setTeacherTab('chart')">
+                ප්‍රගති ප්‍රස්ථාරය (6)
+              </button>
+              <button class="btn ${activeTab === "polls" ? "btn-black" : "btn-outline"} btn-sm" onclick="setTeacherTab('polls')">
+                මත විමසුම් (Polls)
+              </button>
+              <button class="btn ${activeTab === "extras" ? "btn-black" : "btn-outline"} btn-sm" onclick="setTeacherTab('extras')">
+                සටහන් / නිවේදන / Zoom
+              </button>
+              <button class="btn btn-orange btn-sm" onclick="toggleTeacherPasswordChange()">
+                <span>ගුරු මුරපදය වෙනස් කරන්න</span>
+              </button>
+            </div>
+          </div>
+
+          ${state.showTeacherPasswordChange ? `
+            <div class="card-soft" style="margin-top:16px;">
+              <h3 style="font-weight:800;margin-bottom:10px;">ගුරු පිවිසුම් මුරපදය වෙනස් කරන්න</h3>
+              <div id="teacherChangeErr"></div>
+              <form onsubmit="changeTeacherPassword(event)">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="oldTeacherPassword">දැනට භාවිත කරන මුරපදය</label>
+                    <input id="oldTeacherPassword" type="password" required autocomplete="current-password" />
+                  </div>
+                  <div class="field">
+                    <label for="newTeacherPassword">නව මුරපදය</label>
+                    <input id="newTeacherPassword" type="password" minlength="4" required autocomplete="new-password" />
+                  </div>
+                  <div class="field">
+                    <label for="confirmTeacherPassword">නව මුරපදය නැවත ඇතුළත් කරන්න</label>
+                    <input id="confirmTeacherPassword" type="password" minlength="4" required autocomplete="new-password" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-orange">මුරපදය සුරකින්න</button>
+                <button type="button" class="btn btn-outline" onclick="toggleTeacherPasswordChange()">අවලංගු කරන්න</button>
+              </form>
+            </div>
+          ` : ""}
+
+          <div class="subject-tabs">
+            ${SUBJECTS.map(
+              (s) => `
+              <button class="subj-btn ${s === activeSubj ? "active" : ""}" onclick="setTeacherSubject('${s}')">
+                ${s}
+              </button>
+            `
+            ).join("")}
+          </div>
+        </div>
+
+        <div id="teacherTabContent"></div>
+      `;
+
+      const container = document.getElementById("teacherTabContent");
+      if (activeTab === "register") renderTeacherRegisterTab(container, activeSubj);
+      else if (activeTab === "marks") renderTeacherMarksTab(container, activeSubj);
+      else if (activeTab === "chart") renderTeacherChartTab(container, activeSubj);
+      else if (activeTab === "polls") renderTeacherPollsTab(container, activeSubj);
+      else renderTeacherExtrasTab(container, activeSubj);
+    }
+
+    function setTeacherSubject(subj) {
+      state.teacherSubject = subj;
+      render();
+    }
+
+    function setTeacherTab(tab) {
+      state.teacherTab = tab;
+      render();
+    }
+
+    function renderTeacherRegisterTab(container, subj) {
+      container.innerHTML = `
+        <div class="card">
+          <h3 class="section-title">නව ශිෂ්‍ය ලියාපදිංචිය (${subj})</h3>
+          <form onsubmit="handleRegisterStudent(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label for="newStName">ශිෂ්‍යයාගේ නම</label>
+                <input id="newStName" type="text" required placeholder="නම ඇතුළත් කරන්න" />
+              </div>
+              <div class="field">
+                <label for="newStReg">ලියාපදිංචි අංකය</label>
+                <input id="newStReg" type="text" required placeholder="උදා: CH-1210" />
+              </div>
+              <div class="field">
+                <label for="newStGrade">ශ්‍රේණිය</label>
+                <select id="newStGrade" onchange="syncNewStudentClassOptions()">
+                  <option value="12">12 ශ්‍රේණිය</option>
+                  <option value="13">13 ශ්‍රේණිය</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="newStClass">පන්තිය</label>
+                <select id="newStClass">
+                  <option value="12-C1">12-C1</option>
+                  <option value="12-C2">12-C2</option>
+                  <option value="12-C3">12-C3</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-orange">ශිෂ්‍යයා ලියාපදිංචි කරන්න</button>
+          </form>
+
+          <hr style="margin:24px 0;border:none;border-top:1px solid var(--border-light);" />
+
+          <h4 style="font-weight:800;margin-bottom:10px;">ලියාපදිංචි සිසුන් (${db.students.length})</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ලියාපදිංචි අංකය</th>
+                  <th>ශිෂ්‍ය මුරපදය</th>
+                  <th>නම</th>
+                  <th>ශ්‍රේණිය</th>
+                  <th>පන්තිය</th>
+                  <th>පැමිණීම</th>
+                  <th>ක්‍රියාමාර්ග</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${db.students
+                  .map(
+                    (s) => `
+                  <tr>
+                    <td><strong>${s.regNo}</strong></td>
+                    <td><strong>${s.password ? s.password : "තවම සකසා නැත"}</strong></td>
+                    <td>${s.name}</td>
+                    <td>${s.grade} ශ්‍රේණිය</td>
+                    <td><span class="badge badge-orange">${s.className}</span></td>
+                    <td>${s.attendancePct}%</td>
+                    <td><button type="button" class="btn btn-orange btn-sm" data-regno="${encodeURIComponent(s.regNo)}" onclick="deleteStudent(decodeURIComponent(this.dataset.regno))">මකා දමන්න</button></td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function deleteStudent(regNo) {
+      const student = db.students.find((s) => s.regNo === regNo);
+      if (!student) {
+        showToast("අදාළ ශිෂ්‍යයා සොයාගත නොහැක.");
+        return;
+      }
+
+      const confirmed = confirm(`${student.name} (${student.regNo}) ශිෂ්‍යයාගේ තොරතුරු මකා දැමීමට ඔබට විශ්වාසද?\n\nමෙම ක්‍රියාවෙන් එම ශිෂ්‍යයාගේ විභාග ලකුණු සහ ප්‍රගති දත්ත ද මැකේ. මෙය නැවත ලබාගත නොහැක.`);
+      if (!confirmed) return;
+
+      db.students = db.students.filter((s) => s.regNo !== regNo);
+      db.marks = db.marks.filter((m) => m.regNo !== regNo);
+      db.chartProgress = db.chartProgress.filter((c) => c.regNo !== regNo);
+      (db.polls || []).forEach((poll) => {
+        poll.votedRegs = (poll.votedRegs || []).filter((r) => r !== regNo);
+      });
+
+      if (state.currentStudentReg === regNo) state.currentStudentReg = null;
+      if (state.pendingStudentReg === regNo) state.pendingStudentReg = null;
+      if (state.chartTargetReg === regNo) state.chartTargetReg = db.students[0]?.regNo || null;
+
+      saveDB(db);
+      showToast("ශිෂ්‍යයාගේ තොරතුරු සහ අදාළ ලකුණු මකා දමන ලදී.");
+      render();
+    }
+
+    function syncNewStudentClassOptions() {
+      const g = document.getElementById("newStGrade").value;
+      const sel = document.getElementById("newStClass");
+      const list = CLASSES_BY_GRADE[g] || [];
+      sel.innerHTML = list.map((c) => `<option value="${c}">${c}</option>`).join("");
+    }
+
+    function handleRegisterStudent(e) {
+      e.preventDefault();
+      const name = document.getElementById("newStName").value.trim();
+      const regNo = document.getElementById("newStReg").value.trim().toUpperCase();
+      const grade = document.getElementById("newStGrade").value;
+      const className = document.getElementById("newStClass").value;
+
+      if (!name || !regNo) return;
+      if (db.students.some((s) => s.regNo.toUpperCase() === regNo)) {
+        showToast("මෙම ලියාපදිංචි අංකය දැනටමත් පවතී.");
+        return;
+      }
+
+      db.students.push({ regNo, name, grade, className, attendancePct: 90 });
+      SUBJECTS.forEach((subj) => {
+        saveChartPoints(regNo, subj, [0, 0, 0, 0, 0, 0]);
+      });
+      saveDB(db);
+      showToast("නව ශිෂ්‍යයා සාර්ථකව ලියාපදිංචි කරන ලදී.");
+      render();
+    }
+
+    function renderTeacherMarksTab(container, subj) {
+      const examIdx = Number(state.bulkExamIndex) || 0;
+
+      container.innerHTML = `
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+            <div>
+              <h3 class="section-title" style="margin-bottom:4px;">ලකුණු ඇතුළත් කිරීම — ${subj} (වාර විභාග 24)</h3>
+              <p class="muted">MCQ සහ Essay ලකුණු ඇතුළත් කළ විට මුළු ලකුණු, ශ්‍රේණිය සහ Rank ස්වයංක්‍රීයව සැකසේ</p>
+            </div>
+            <div style="min-width:220px;">
+              <label style="font-size:0.85rem;font-weight:700;display:block;margin-bottom:4px;">විභාගය තෝරන්න (1 - 24)</label>
+              <select id="examSlotSelect" onchange="changeBulkExamSlot(this.value)" style="width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid #d4d4d4;font-family:inherit;">
+                ${EXAM_SLOTS.map(
+                  (label, i) => `<option value="${i}" ${i === examIdx ? "selected" : ""}>${label}</option>`
+                ).join("")}
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ලියාපදිංචි අංකය</th>
+                  <th>ශිෂ්‍ය නම</th>
+                  <th>පන්තිය</th>
+                  <th>MCQ</th>
+                  <th>Essay</th>
+                  <th>මුළු ලකුණු</th>
+                  <th>ශ්‍රේණිය</th>
+                  <th>Class Rank</th>
+                  <th>Section Rank</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${db.students
+                  .map((st) => {
+                    const entry = getMarkEntry(st.regNo, subj, examIdx);
+                    const mcqVal = entry ? entry.mcq : 0;
+                    const essayVal = entry ? entry.essay : 0;
+                    const totalVal = Number(mcqVal) + Number(essayVal);
+                    const gradeVal = calcGrade(totalVal);
+                    const ranks = computeRanks(st.regNo, subj);
+
+                    return `
+                      <tr data-reg="${st.regNo}">
+                        <td><strong>${st.regNo}</strong></td>
+                        <td>${st.name}</td>
+                        <td>${st.className}</td>
+                        <td>
+                          <input type="number" min="0" max="100" value="${mcqVal}" class="bulk-mcq"
+                            oninput="liveRecalcRow(this.closest('tr'))"
+                            style="width:74px;padding:6px 8px;border:1px solid #ccc;border-radius:8px;" />
+                        </td>
+                        <td>
+                          <input type="number" min="0" max="100" value="${essayVal}" class="bulk-essay"
+                            oninput="liveRecalcRow(this.closest('tr'))"
+                            style="width:74px;padding:6px 8px;border:1px solid #ccc;border-radius:8px;" />
+                        </td>
+                        <td><strong class="row-total">${totalVal}</strong></td>
+                        <td><span class="badge badge-orange row-grade">${gradeVal}</span></td>
+                        <td>${ranks.classRank}</td>
+                        <td>${ranks.sectionRank}</td>
+                      </tr>
+                    `;
+                  })
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+            <button class="btn btn-orange" onclick="saveBulkMarks('${subj}', ${examIdx})">
+              සියලු ලකුණු සුරකින්න
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeBulkExamSlot(val) {
+      state.bulkExamIndex = Number(val) || 0;
+      render();
+    }
+
+    function liveRecalcRow(tr) {
+      if (!tr) return;
+      const mcq = Number(tr.querySelector(".bulk-mcq").value) || 0;
+      const essay = Number(tr.querySelector(".bulk-essay").value) || 0;
+      const tot = mcq + essay;
+      tr.querySelector(".row-total").textContent = tot;
+      tr.querySelector(".row-grade").textContent = calcGrade(tot);
+    }
+
+    function saveBulkMarks(subj, examIdx) {
+      const rows = document.querySelectorAll("tbody tr[data-reg]");
+      rows.forEach((tr) => {
+        const regNo = tr.getAttribute("data-reg");
+        const mcq = Number(tr.querySelector(".bulk-mcq").value) || 0;
+        const essay = Number(tr.querySelector(".bulk-essay").value) || 0;
+        upsertMark(regNo, subj, examIdx, mcq, essay);
+      });
+      showToast(`${subj} (${EXAM_SLOTS[examIdx]}) ලකුණු සුරකින ලදී.`);
+      render();
+    }
+
+    function renderTeacherChartTab(container, subj) {
+      if (!state.chartTargetReg && db.students.length > 0) {
+        state.chartTargetReg = db.students[0].regNo;
+      }
+      const pts = getChartPoints(state.chartTargetReg, subj);
+
+      container.innerHTML = `
+        <div class="card">
+          <h3 class="section-title">ප්‍රගති ප්‍රස්ථාර දත්ත ඇතුළත් කිරීම — ${subj} (වාර විභාග 6)</h3>
+          <p class="muted" style="margin-bottom:14px;">
+            මෙහි ඇතුළත් කරන වාර විභාග 6ක දත්ත ශිෂ්‍යයාගේ ප්‍රගති ප්‍රස්ථාරයේ ක්ෂණිකව දිස්වේ
+          </p>
+
+          <div class="field" style="max-width:360px;">
+            <label for="chartStudentSelect">ශිෂ්‍යයා තෝරන්න</label>
+            <select id="chartStudentSelect" onchange="changeChartTargetStudent(this.value)">
+              ${db.students
+                .map(
+                  (s) => `
+                <option value="${s.regNo}" ${s.regNo === state.chartTargetReg ? "selected" : ""}>
+                  ${s.regNo} — ${s.name} (${s.className})
+                </option>
+              `
+                )
+                .join("")}
+            </select>
+          </div>
+
+          <form onsubmit="handleSaveChartPoints(event, '${subj}')">
+            <div class="form-grid">
+              ${CHART_EXAM_SLOTS.map(
+                (label, i) => `
+                <div class="field">
+                  <label for="cPt${i}">${label}</label>
+                  <input id="cPt${i}" type="number" min="0" max="100" value="${pts[i] ?? 0}" required />
+                </div>
+              `
+              ).join("")}
+            </div>
+            <button type="submit" class="btn btn-orange">ප්‍රස්ථාර දත්ත සුරකින්න</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function changeChartTargetStudent(regNo) {
+      state.chartTargetReg = regNo;
+      render();
+    }
+
+    function handleSaveChartPoints(e, subj) {
+      e.preventDefault();
+      const pts = Array.from({ length: 6 }, (_, i) => Number(document.getElementById(`cPt${i}`).value) || 0);
+      saveChartPoints(state.chartTargetReg, subj, pts);
+      showToast("වාර විභාග 6 ප්‍රගති ප්‍රස්ථාර දත්ත සුරකින ලදී.");
+      render();
+    }
+
+    function renderTeacherPollsTab(container, subj) {
+      if (!Array.isArray(state.pollOptionsDraft) || state.pollOptionsDraft.length < 2) {
+        state.pollOptionsDraft = ["", ""];
+      }
+      if (state.pollOptionsDraft.length > 5) {
+        state.pollOptionsDraft = state.pollOptionsDraft.slice(0, 5);
+      }
+
+      const subjPolls = db.polls.filter((p) => p.subject === subj);
+
+      container.innerHTML = `
+        <div class="card" style="margin-bottom:20px;">
+          <h3 class="section-title">නව මත විමසුමක් (Poll) සාදන්න — ${subj}</h3>
+          <p class="muted" style="margin-bottom:14px;">පිළිතුරු 5ක් දක්වා ඇතුළත් කළ හැක</p>
+
+          <form onsubmit="handleCreatePoll(event, '${subj}')">
+            <div class="form-grid">
+              <div class="field">
+                <label for="pollClassSel">පන්තිය</label>
+                <select id="pollClassSel">
+                  <option value="12-C1">12-C1</option>
+                  <option value="12-C2">12-C2</option>
+                  <option value="12-C3">12-C3</option>
+                  <option value="13-C1">13-C1</option>
+                  <option value="13-C2">13-C2</option>
+                  <option value="13-C3">13-C3</option>
+                </select>
+              </div>
+              <div class="field" style="grid-column:span 2;">
+                <label for="pollQuestionInput">ප්‍රශ්නය</label>
+                <input id="pollQuestionInput" type="text" required placeholder="මත විමසුම් ප්‍රශ්නය ඇතුළත් කරන්න" />
+              </div>
+            </div>
+
+            <div style="margin:10px 0 14px;">
+              <label style="font-weight:700;font-size:0.9rem;display:block;margin-bottom:8px;">
+                පිළිතුරු (${state.pollOptionsDraft.length} / 5)
+              </label>
+              ${state.pollOptionsDraft
+                .map(
+                  (val, idx) => `
+                <div style="display:flex;gap:8px;margin-bottom:8px;">
+                  <input type="text" value="${val}" placeholder="පිළිතුර ${idx + 1}"
+                    oninput="updatePollOptionDraft(${idx}, this.value)"
+                    style="flex:1;padding:10px 12px;border-radius:10px;border:1.5px solid #d4d4d4;" required />
+                  ${
+                    state.pollOptionsDraft.length > 2
+                      ? `<button type="button" class="btn btn-outline btn-sm" onclick="removePollOptionDraft(${idx})">ඉවත් කරන්න</button>`
+                      : ""
+                  }
+                </div>
+              `
+                )
+                .join("")}
+
+              ${
+                state.pollOptionsDraft.length < 5
+                  ? `<button type="button" class="btn btn-black btn-sm" onclick="addPollOptionDraft()">+ පිළිතුරක් එක් කරන්න (උපරිම 5)</button>`
+                  : `<span class="badge badge-orange">උපරිම පිළිතුරු 5 සම්පූර්ණයි</span>`
+              }
+            </div>
+
+            <button type="submit" class="btn btn-orange">Poll ප්‍රසිද්ධ කරන්න</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h4 style="font-weight:800;margin-bottom:12px;">පවතින Polls (${subj})</h4>
+          ${
+            subjPolls.length === 0
+              ? `<p class="muted">මෙම විෂය සඳහා Polls නොමැත.</p>`
+              : subjPolls
+                  .map(
+                    (p) => `
+                <div class="card-soft" style="margin-bottom:10px;">
+                  <span class="badge badge-black">${p.className}</span>
+                  <p style="font-weight:700;margin-top:4px;">${p.question}</p>
+                  <ul style="margin-left:18px;margin-top:6px;">
+                    ${p.options.map((o, i) => `<li>${o} — <strong>${p.votes[i] || 0}</strong></li>`).join("")}
+                  </ul>
+                </div>
+              `
+                  )
+                  .join("")
+          }
+        </div>
+      `;
+    }
+
+    function updatePollOptionDraft(idx, val) {
+      state.pollOptionsDraft[idx] = val;
+    }
+
+    function addPollOptionDraft() {
+      if (state.pollOptionsDraft.length >= 5) return;
+      state.pollOptionsDraft.push("");
+      render();
+    }
+
+    function removePollOptionDraft(idx) {
+      if (state.pollOptionsDraft.length <= 2) return;
+      state.pollOptionsDraft.splice(idx, 1);
+      render();
+    }
+
+    function handleCreatePoll(e, subj) {
+      e.preventDefault();
+      const className = document.getElementById("pollClassSel").value;
+      const question = document.getElementById("pollQuestionInput").value.trim();
+      const cleanOpts = state.pollOptionsDraft.map((x) => x.trim()).filter(Boolean).slice(0, 5);
+      if (!question || cleanOpts.length < 2) {
+        showToast("අවම වශයෙන් පිළිතුරු 2ක්වත් ඇතුළත් කරන්න.");
+        return;
+      }
+
+      db.polls.unshift({
+        id: "poll-" + Date.now(),
+        subject: subj,
+        className,
+        question,
+        options: cleanOpts,
+        votes: cleanOpts.map(() => 0),
+        votedRegs: []
+      });
+      saveDB(db);
+      state.pollOptionsDraft = ["", ""];
+      showToast("නව Poll එක සාර්ථකව එකතු කරන ලදී.");
+      render();
+    }
+
+    function renderTeacherExtrasTab(container, subj) {
+      container.innerHTML = `
+        <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+          <div class="card">
+            <h3 class="section-title">පාඩම් සටහන් / Past Papers — ${subj}</h3>
+            <form onsubmit="handleAddResource(event, '${subj}')">
+              <div class="field">
+                <label>පන්තිය</label>
+                <select id="resClass">
+                  <option>12-C1</option><option>12-C2</option><option>12-C3</option>
+                  <option>13-C1</option><option>13-C2</option><option>13-C3</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>වර්ගය</label>
+                <select id="resType">
+                  <option>Lesson Note</option>
+                  <option>Past Paper</option>
+                  <option>Question Paper</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>මාතෘකාව</label>
+                <input id="resTitle" type="text" required placeholder="සටහනේ හෝ ප්‍රශ්න පත්‍රයේ නම" />
+              </div>
+              <div class="field">
+                <label>විස්තරය / බාහිර සබැඳිය (අත්‍යවශ්‍ය නොවේ)</label>
+                <input id="resLink" type="text" placeholder="විස්තරයක් හෝ වෙබ් සබැඳියක්" />
+              </div>
+              <div class="field">
+                <label for="resDate">එකතු කරන දිනය</label>
+                <input id="resDate" type="date" required value="${getTodayLocalDate()}" />
+              </div>
+              <div class="field">
+                <label for="resFile">පාඩම් සටහන / ප්‍රශ්න පත්‍රය සඳහා ඡායාරූපයක් හෝ PDF ගොනුවක්</label>
+                <input id="resFile" type="file" accept="image/*,.pdf,application/pdf" />
+                <p class="muted">JPG, PNG හෝ PDF ගොනුවක් තෝරන්න. PDF ගොනු 3MB දක්වා තෝරන්න.</p>
+              </div>
+              <button type="submit" class="btn btn-orange">එක් කරන්න</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">නිවේදන සහ Zoom Link — ${subj}</h3>
+            <form onsubmit="handleAddAnnAndZoom(event, '${subj}')" style="margin-bottom:18px;">
+              <div class="field">
+                <label>පන්තිය</label>
+                <select id="annClass">
+                  <option>12-C1</option><option>12-C2</option><option>12-C3</option>
+                  <option>13-C1</option><option>13-C2</option><option>13-C3</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>නිවේදනය</label>
+                <input id="annText" type="text" placeholder="ශිෂ්‍යයින් සඳහා නිවේදනය" />
+              </div>
+              <div class="field">
+                <label for="annDate">නිවේදනය එකතු කරන දිනය</label>
+                <input id="annDate" type="date" value="${getTodayLocalDate()}" />
+              </div>
+              <div class="field">
+                <label>Zoom පන්ති මාතෘකාව</label>
+                <input id="zoomTopic" type="text" placeholder="Zoom පන්තියේ මාතෘකාව" />
+              </div>
+              <div class="field">
+                <label>Zoom URL</label>
+                <input id="zoomUrl" type="url" placeholder="https://zoom.us/j/..." />
+              </div>
+              <div class="field">
+                <label for="zoomDate">Zoom පන්තියේ දිනය</label>
+                <input id="zoomDate" type="date" value="${getTodayLocalDate()}" />
+              </div>
+              <button type="submit" class="btn btn-black">ප්‍රසිද්ධ කරන්න</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:20px;">
+          <div class="card">
+            <h3 class="section-title">එකතු කළ පාඩම් සටහන් / ප්‍රශ්න පත්‍ර මකා දැමීම</h3>
+            ${
+              db.resources.filter((item) => item.subject === subj).length === 0
+                ? `<p class="muted">මකා දැමීමට සටහන් නොමැත.</p>`
+                : db.resources.filter((item) => item.subject === subj).map((item) => `
+                    <div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+                      <div>
+                        <span class="badge badge-orange">${item.className} · ${item.type}</span>
+                        <p style="font-weight:700;margin-top:5px;">${item.title}</p>
+                        <p class="muted">${item.date || ""}</p>
+                      </div>
+                      <button type="button" class="btn btn-orange btn-sm" data-id="${encodeURIComponent(item.id)}" onclick="deleteTeacherItem('resource', decodeURIComponent(this.dataset.id))">මකා දමන්න</button>
+                    </div>
+                  `).join("")
+            }
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">එකතු කළ නිවේදන මකා දැමීම</h3>
+            ${
+              db.announcements.filter((item) => item.subject === subj).length === 0
+                ? `<p class="muted">මකා දැමීමට නිවේදන නොමැත.</p>`
+                : db.announcements.filter((item) => item.subject === subj).map((item) => `
+                    <div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+                      <div>
+                        <span class="badge badge-orange">${item.className}</span>
+                        <p style="font-weight:700;margin-top:5px;">${item.text}</p>
+                        <p class="muted">${item.date || ""}</p>
+                      </div>
+                      <button type="button" class="btn btn-orange btn-sm" data-id="${encodeURIComponent(item.id)}" onclick="deleteTeacherItem('announcement', decodeURIComponent(this.dataset.id))">මකා දමන්න</button>
+                    </div>
+                  `).join("")
+            }
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">එකතු කළ Zoom සබැඳි මකා දැමීම</h3>
+            ${
+              db.zoomLinks.filter((item) => item.subject === subj).length === 0
+                ? `<p class="muted">මකා දැමීමට Zoom සබැඳි නොමැත.</p>`
+                : db.zoomLinks.filter((item) => item.subject === subj).map((item) => `
+                    <div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+                      <div style="min-width:0;overflow-wrap:anywhere;">
+                        <span class="badge badge-orange">${item.className}</span>
+                        <p style="font-weight:700;margin-top:5px;">${item.topic}</p>
+                        <p class="muted">${item.date || ""}</p>
+                        <a href="${item.url}" target="_blank" rel="noopener">Zoom සබැඳිය බලන්න</a>
+                      </div>
+                      <button type="button" class="btn btn-orange btn-sm" data-id="${encodeURIComponent(item.id)}" onclick="deleteTeacherItem('zoom', decodeURIComponent(this.dataset.id))">මකා දමන්න</button>
+                    </div>
+                  `).join("")
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function deleteTeacherItem(type, itemId) {
+      const collections = {
+        resource: { key: "resources", label: "පාඩම් සටහන / ප්‍රශ්න පත්‍රය" },
+        announcement: { key: "announcements", label: "නිවේදනය" },
+        zoom: { key: "zoomLinks", label: "Zoom සබැඳිය" }
+      };
+      const selected = collections[type];
+      if (!selected) return;
+      const list = db[selected.key];
+      const item = list.find((entry) => entry.id === itemId);
+      if (!item) {
+        showToast("මකා දැමීමට අවශ්‍ය අයිතමය සොයාගත නොහැක.");
+        return;
+      }
+      if (!confirm(`මෙම ${selected.label} මකා දැමීමට ඔබට විශ්වාසද? මෙම ක්‍රියාව නැවත හැරවිය නොහැක.`)) return;
+      db[selected.key] = list.filter((entry) => entry.id !== itemId);
+      saveDB(db);
+      showToast(`${selected.label} මකා දමන ලදී.`);
+      render();
+    }
+
+    function getTodayLocalDate() {
+      const now = new Date();
+      const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    function openResourcePdf(resourceId) {
+      const resource = db.resources.find((item) => item.id === resourceId);
+      if (!resource || !resource.fileData || resource.fileType !== "application/pdf") {
+        showToast("PDF ගොනුව සොයාගත නොහැක.");
+        return;
+      }
+      try {
+        const parts = resource.fileData.split(",");
+        const header = parts[0] || "";
+        const base64 = parts[1] || "";
+        const mimeMatch = header.match(/data:([^;]+)/);
+        const mimeType = mimeMatch ? mimeMatch[1] : "application/pdf";
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        const pdfBlob = new Blob([bytes], { type: mimeType });
+        const pdfUrl = URL.createObjectURL(pdfBlob);
+        const opened = window.open(pdfUrl, "_blank");
+        if (!opened) {
+          const downloadLink = document.createElement("a");
+          downloadLink.href = pdfUrl;
+          downloadLink.download = resource.fileName || "lesson-resource.pdf";
+          document.body.appendChild(downloadLink);
+          downloadLink.click();
+          downloadLink.remove();
+        }
+        setTimeout(() => URL.revokeObjectURL(pdfUrl), 60000);
+      } catch (error) {
+        showToast("PDF විවෘත කිරීමට නොහැකි විය. නැවත ගොනුව එක් කරන්න.");
+      }
+    }
+
+    function compressUploadedImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("ඡායාරූපය කියවීමට නොහැකි විය."));
+        reader.onload = () => {
+          const image = new Image();
+          image.onerror = () => reject(new Error("තෝරාගත් ඡායාරූපය විවෘත කළ නොහැක."));
+          image.onload = () => {
+            const maxSide = 1400;
+            const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(image.width * scale));
+            canvas.height = Math.max(1, Math.round(image.height * scale));
+            canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
+          };
+          image.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("ගොනුව කියවීමට නොහැකි විය."));
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAddResource(e, subj) {
+      e.preventDefault();
+      const fileInput = document.getElementById("resFile");
+      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+      const description = document.getElementById("resLink").value.trim();
+      let imageData = "";
+      let fileData = "";
+      let fileName = "";
+      let fileType = "";
+
+      try {
+        if (file) {
+          const isImage = file.type.startsWith("image/");
+          const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+          if (!isImage && !isPdf) {
+            showToast("JPG, PNG හෝ PDF ගොනුවක් පමණක් තෝරන්න.");
+            return;
+          }
+          if (isPdf && file.size > 3 * 1024 * 1024) {
+            showToast("PDF ගොනුව 3MB ට වඩා කුඩා විය යුතුයි.");
+            return;
+          }
+          if (isImage && file.size > 12 * 1024 * 1024) {
+            showToast("ඡායාරූපය 12MB ට වඩා කුඩා විය යුතුයි.");
+            return;
+          }
+          fileName = file.name;
+          fileType = isPdf ? "application/pdf" : file.type;
+          if (isImage) {
+            imageData = await compressUploadedImage(file);
+            fileData = imageData;
+          } else {
+            fileData = await readFileAsDataUrl(file);
+          }
+        }
+
+        if (!file && !description) {
+          showToast("විස්තරයක් හෝ ගොනුවක් එක් කරන්න.");
+          return;
+        }
+
+        db.resources.unshift({
+          id: "res-" + Date.now(),
+          subject: subj,
+          className: document.getElementById("resClass").value,
+          type: document.getElementById("resType").value,
+          title: document.getElementById("resTitle").value.trim(),
+          linkOrNote: description,
+          imageData,
+          fileData,
+          fileName,
+          fileType,
+          date: document.getElementById("resDate").value
+        });
+        saveDB(db);
+        showToast("පාඩම් සටහන / ප්‍රශ්න පත්‍රය සුරකින ලදී.");
+        render();
+      } catch (error) {
+        showToast(error && error.message ? error.message : "ගොනුව සුරැකීමට නොහැකි විය.");
+      }
+    }
+
+    function handleAddAnnAndZoom(e, subj) {
+      e.preventDefault();
+      const cls = document.getElementById("annClass").value;
+      const annText = document.getElementById("annText").value.trim();
+      const zoomTopic = document.getElementById("zoomTopic").value.trim();
+      const zoomUrl = document.getElementById("zoomUrl").value.trim();
+      const annDate = document.getElementById("annDate").value;
+      const zoomDate = document.getElementById("zoomDate").value;
+
+      if (!annText && !(zoomTopic && zoomUrl)) {
+        showToast("නිවේදනයක් හෝ Zoom පන්ති විස්තරයක් ඇතුළත් කරන්න.");
+        return;
+      }
+      if (annText && !annDate) {
+        showToast("නිවේදනය එකතු කරන දිනය තෝරන්න.");
+        return;
+      }
+      if ((zoomTopic || zoomUrl) && !(zoomTopic && zoomUrl && zoomDate)) {
+        showToast("Zoom මාතෘකාව, URL සහ දිනය සම්පූර්ණ කරන්න.");
+        return;
+      }
+
+      if (annText) {
+        db.announcements.unshift({
+          id: "ann-" + Date.now(),
+          subject: subj,
+          className: cls,
+          text: annText,
+          date: annDate
+        });
+      }
+      if (zoomTopic && zoomUrl) {
+        db.zoomLinks.unshift({
+          id: "zoom-" + Date.now(),
+          subject: subj,
+          className: cls,
+          topic: zoomTopic,
+          url: zoomUrl,
+          date: zoomDate
+        });
+      }
+      saveDB(db);
+      showToast("නිවේදනය / Zoom සබැඳිය යාවත්කාලීන විය.");
+      render();
+    }
+
+    function render() {
+      const root = document.getElementById("app");
+      const backBtn = document.getElementById("topBackBtn");
+      backBtn.style.display = state.screen === "home" ? "none" : "inline-flex";
+
+      if (state.screen === "home") renderHome(root);
+      else if (state.screen === "class_select") renderClassSelect(root);
+      else if (state.screen === "student_lookup") renderStudentLookup(root);
+      else if (state.screen === "student_login") renderStudentLogin(root);
+      else if (state.screen === "student_dashboard") renderStudentDashboard(root);
+      else if (state.screen === "teacher_passcode") renderTeacherPasscode(root);
+      else if (state.screen === "teacher_portal") renderTeacherPortal(root);
+      else renderHome(root);
+    }
+
+    render();
+  </script>
+</body>
+</html>
